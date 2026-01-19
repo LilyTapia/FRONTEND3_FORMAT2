@@ -1,60 +1,61 @@
-# Construyendo interfaces para el inicio de sesión seguro en React
+# Integrando seguridad con backend local
 
-Frontend III - Semana 1 (Formativa 1)
+Frontend III - Semana 2 (Formativa)
 
-## Descripcion
-En esta primera semana se realizaró una actividad formativa individual llamada
-"Construyendo interfaces para el inicio de sesion seguro en React", que
-consiste en desarrollar una aplicación que permita iniciar sesión con
-credenciales validadas en un servidor de prueba, el cual debera entregar un
-token de seguridad para la aplicación, siguiendo las indicaciones especificas
-del caso.
+## Descripción
+Aplicación React con autenticación local que permite registrar usuarios, iniciar
+sesión contra un servidor Express y acceder a una vista protegida usando tokens
+JWT almacenados en el navegador.
 
-## Objetivo del proyecto
-Crear una aplicación de login que solicite un código de verificación, valide
-el acceso contra un servidor de prueba y habilite una zona protegida cuando
-existe un token de sesión.
+## Estructura
+- `frontend/`: aplicación React + Vite + React Router.
+- `backend/`: API local con Express, JWT y almacenamiento en JSON.
 
 ## Funcionalidades
-- Solicitud de código con correo electrónico.
-- Verificación de código y obtención de token.
-- Ruta protegida para el panel principal.
-- Persistencia de sesión con localStorage y sessionStorage.
-- Cierre de sesión con limpieza de datos.
+- Registro de usuario con email y contraseña (validación de campos y formato).
+- Inicio de sesión contra backend local y obtención de token JWT.
+- Almacenamiento del token en `localStorage` (o `sessionStorage`).
+- Ruta protegida que muestra un mensaje de bienvenida y datos de sesión.
+- Cierre de sesión que limpia token y datos locales.
+> El registro solicita nombre, apellido, correo y contraseña.
 
 ## Flujo de uso
-1. Ingresar en /login y solicitar el código.
-2. Confirmar el coóigo en /verify para obtener el token.
-3. Acceder a /protected mientras exista un token válido.
+1. Crear cuenta en `/register`; si el registro es exitoso se redirige a `/login`.
+2. Iniciar sesión en `/login`; al éxito se guarda el token y se redirige a `/protected`.
+3. Cerrar sesión desde la vista protegida para limpiar datos y volver al login.
 
-## Tecnologias
-- React + Vite
-- React Router
+## Tecnologías
+- React + Vite + React Router
+- Node.js + Express + JWT + bcryptjs (backend local)
 - Fetch API
 - CSS
 
-## Instalacion y ejecucion
+## Instalación y ejecución
 ```bash
+# instala dependencias de frontend y backend (workspaces)
 npm install
+
+# Servidor backend local (puerto 4000)
+npm run server
+
+# Frontend (Vite)
 npm run dev
 ```
 
-Opcional:
-```bash
-npm run build
-npm run preview
-```
+## Configuración de API
+Los servicios están en `frontend/src/services/authService.js` y apuntan a
+`http://localhost:4000/api` (puede sobrescribirse con `VITE_API_URL` en
+`frontend/.env`).
+Endpoints disponibles:
+- POST `/api/register`
+- POST `/api/login`
+- POST `/api/logout`
 
-## Configuracion de API
-La logica de autenticación se encuentra en `src/services/authService.js` y usa:
-- Base URL: https://reqres.in/api
-- Endpoints: /app-users/login y /app-users/verify
-- Headers: x-api-key, x-reqres-env
-- project_id: 1582
+Los usuarios se guardan en `backend/data/users.json`.
 
 ## Estructura relevante
-- `src/pages/Login.jsx`: solicitud de correo y envío de código.
-- `src/pages/Verify.jsx`: Verificación del código y guardado del token.
-- `src/pages/Protected.jsx`: vista protegida y cierre de sesión.
-- `src/components/ProtectedRoute.jsx`: control de acceso por token.
-- `src/utils/auth.js`: manejo de almacenamiento local y de sesión.
+- `frontend/src/pages/Register.jsx`: formulario de registro.
+- `frontend/src/pages/Login.jsx`: login con email/contraseña y guardado de token.
+- `frontend/src/pages/Protected.jsx`: vista protegida y cierre de sesión.
+- `frontend/src/components/ProtectedRoute.jsx`: control de acceso por token.
+- `frontend/src/utils/auth.js`: manejo de almacenamiento local y de sesión.

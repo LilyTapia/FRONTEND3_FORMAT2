@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import './App.css'
 import Login from './pages/Login.jsx'
 import Protected from './pages/Protected.jsx'
-import Verify from './pages/Verify.jsx'
+import Register from './pages/Register.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
-import './App.css'
 
 function App() {
   const canvasRef = useRef(null)
@@ -234,13 +234,15 @@ function App() {
       <header className="app-header">
         <p className="eyebrow">Agencia de Viajes Oeste</p>
         <h1>Portal de acceso</h1>
-        <p className="subtitle">Acceso seguro con código de verificación.</p>
+        <p className="subtitle">
+          Registro y acceso seguro con autenticación local y token.
+        </p>
       </header>
       <main className="app-main">
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/verify" element={<Verify />} />
+          <Route path="/register" element={<Register />} />
           <Route
             path="/protected"
             element={

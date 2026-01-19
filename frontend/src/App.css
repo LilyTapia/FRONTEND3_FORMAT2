@@ -240,6 +240,20 @@
   color: #d6e0f5;
 }
 
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.label-hint {
+  font-size: 0.9rem;
+  color: rgba(180, 196, 224, 0.75);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .input-group input {
   padding: 12px 14px;
   border-radius: 12px;

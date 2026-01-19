@@ -3,21 +3,32 @@ import {
   clearPendingEmail,
   clearToken,
   clearUserEmail,
+  clearUserName,
   getToken,
   getUserEmail,
+  getUserName,
 } from '../utils/auth.js'
+import { logoutUser } from '../services/authService.js'
 
 function Protected() {
   const navigate = useNavigate()
   const email = getUserEmail()
+  const name = getUserName()
   const token = getToken()
   const shortToken = token
     ? `${token.slice(0, 6)}...${token.slice(-4)}`
     : 'Sesion activa'
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await logoutUser()
+    } catch (error) {
+      console.error('Error al cerrar sesión en el servidor', error)
+    }
+
     clearToken()
     clearUserEmail()
+    clearUserName()
     clearPendingEmail()
     navigate('/login', { replace: true })
   }
@@ -28,7 +39,10 @@ function Protected() {
         <div>
           <p className="eyebrow">Panel de control</p>
           <h2>Dashboard</h2>
-          <p className="subtitle">Información de tu cuenta y sesión activa.</p>
+          <p className="subtitle">
+            {name || email ? `Bienvenido, ${name || email}. ` : 'Bienvenido. '}
+            Información de tu cuenta y sesión activa.
+          </p>
         </div>
         <button className="secondary danger" type="button" onClick={handleLogout}>
           Cerrar sesión
@@ -51,8 +65,8 @@ function Protected() {
       <div className="card-banner">
         <p className="banner-title">Sesión segura activa</p>
         <p className="banner-text">
-          Tu sesión está protegida con autenticación de código. Mantente atento
-          a los accesos no autorizados.
+          Tu sesión está protegida con autenticación local y token almacenado en
+          tu navegador. Mantente atento a los accesos no autorizados.
         </p>
       </div>
     </section>
